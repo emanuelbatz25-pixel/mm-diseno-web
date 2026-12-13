@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   SISTEMA DE DISEÑO — MM | Diseño Web (@mm.webs)
+   Paleta oficial, tipografías, superficies y micro-interacciones CSS modernas
+   ============================================================================ */
+
+@theme {
+  /* Colores de marca */
+  --color-obsidian: #06060D;
+  --color-obsidian-soft: #0B0B14;
+  --color-cobalt: #2B2ED4;
+  --color-cobalt-light: #4F52F2;
+  --color-royal: #16187A;
+  --color-ice: #EEF2FC;
+  --color-ice-deep: #E2E9FA;
+  --color-ink: #0F172A;
+  --color-slate-light: #94A3B8;
+
+  /* Familias tipográficas */
+  --font-display: "Syne", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  /* Indicador de foco accesible para navegación por teclado */
+  :focus-visible {
+    outline: 2px solid #4F52F2;
+    outline-offset: 3px;
+  }
+}
+
+/* Utilidades tipográficas */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* ============================================================================
+   FONDOS CON AURA Y MESH DEGRADADO COBALTO
+   ============================================================================ */
+.hero-mesh {
+  background-color: #06060D;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 72% 18%, rgba(43, 46, 212, 0.42) 0%, rgba(22, 24, 122, 0.16) 45%, transparent 72%),
+    radial-gradient(ellipse 52% 48% at 15% 78%, rgba(22, 24, 122, 0.45) 0%, rgba(6, 6, 13, 0) 68%),
+    radial-gradient(circle at 50% 0%, rgba(79, 82, 242, 0.16) 0%, transparent 50%);
+}
+
+.cta-mesh {
+  background-color: #06060D;
+  background-image:
+    radial-gradient(ellipse 80% 90% at 85% 20%, rgba(43, 46, 212, 0.58) 0%, rgba(22, 24, 122, 0.25) 48%, transparent 75%),
+    radial-gradient(ellipse 65% 70% at 10% 90%, rgba(22, 24, 122, 0.52) 0%, transparent 70%);
+}
+
+/* Grilla arquitectónica sutil para fondos oscuros */
+.bg-subtle-grid {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+}
+
+/* Botón primario con degradado #0B0B14 -> #2B2ED4 y efecto glow */
+.btn-mm-primary {
+  background-image: linear-gradient(135deg, #0B0B14 0%, #16187A 45%, #2B2ED4 100%);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  box-shadow:
+    0 10px 30px -10px rgba(43, 46, 212, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+  transition:
+    background-position 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-mm-primary:hover {
+  background-position: 100% 50%;
+  box-shadow:
+    0 16px 40px -8px rgba(43, 46, 212, 0.78),
+    0 0 24px -4px rgba(79, 82, 242, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.btn-mm-primary:active {
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   ANIMACIONES AMBIENTALES (Respetan prefers-reduced-motion)
+   ============================================================================ */
+@keyframes aura-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes gentle-float-delayed {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+.animate-aura {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: aura-drift 14s ease-in-out infinite;
+  }
+}
+
+.animate-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: gentle-float 6.5s ease-in-out infinite;
+  }
+}
+
+.animate-float-delayed {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: gentle-float-delayed 7.5s ease-in-out infinite;
+  }
+}
+
+/* ============================================================================
+   ACORDEÓN NATIVO (<details> + <summary>) — Modern Web Guidance
+   Animación fluida a altura intrínseca y rotación de marcador
+   ============================================================================ */
+.mm-faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.mm-faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mm-faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.mm-faq-item:not([open])::details-content {
+  block-size: 0;
+  opacity: 0;
+}
+
+.mm-faq-item[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mm-faq-item::details-content {
+    transition:
+      block-size 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease,
+      content-visibility 0.32s ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .mm-faq-icon {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.mm-faq-item[open] .mm-faq-icon {
+  transform: rotate(45deg);
+}
+
+/* ============================================================================
+   VALIDACIÓN DE FORMULARIO POST-INTERACCIÓN (:user-invalid / :user-valid)
+   ============================================================================ */
+.mm-field-error {
+  display: none;
+}
+
+.mm-input:is(:user-invalid, .is-invalid) {
+  border-color: #f87171;
+  background-color: rgba(248, 113, 113, 0.08);
+}
+
+.mm-input:is(:user-invalid, .is-invalid) + .mm-field-error {
+  display: flex;
+}
+
+.mm-input:user-valid {
+  border-color: rgba(110, 231, 183, 0.55);
+}
+
+/* Utilidad accesible solo para lectores de pantalla */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
